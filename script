@@ -1,1 +1,26 @@
-local war = "https://github.com/fahs64/test/raw"
+local war = "https://github.com/fahs64/test/raw/refs/heads/main/War%20Without%20Reason%20but%20only%20the%20drums.mp3"
+
+function makefile()
+    for i in next, Https do
+        pcall(function() delfile(i) end)
+    end
+
+    for i,v in next, Https do
+        local suc, http = pcall(function()
+            return game:HttpGet(v)
+        end)
+        if suc and http then
+            writefile(i, http)
+        end
+    end
+end
+
+function playfile(name, volume, pitch)
+    if not Https[name] then return end
+    local s = Instance.new("Sound", workspace)
+    s.Pitch = pitch or 1
+    s.Volume = volume or 1
+    s.SoundId = getcustomasset(name)
+end
+
+function ()
